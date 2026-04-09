@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Online Earnings Calculator</title>
+</head>
+
+<body style="font-family: Arial; text-align:center; padding:20px;">
+
+<h1>💰 Earnings Calculator</h1>
+
+<!-- Ad -->
+<div><!-- AdSense Code Here --></div>
+
+<p>Visitors per day:</p>
+<input type="number" id="visitors">
+
+<p>Estimated $ per 1000 visitors:</p>
+<input type="number" id="cpm">
+
+<br><br>
+<button onclick="calculate()">Calculate</button>
+
+<h2 id="result"></h2>
+
+<script>
+function calculate() {
+  let visitors = document.getElementById("visitors").value;
+  let cpm = document.getElementById("cpm").value;
+
+  let earnings = (visitors / 1000) * cpm * 30;
+
+  document.getElementById("result").innerText =
+    "Estimated Monthly Earnings: $" + earnings.toFixed(2);
+}
+</script>
+
+</body>
+</html>
